@@ -1,12 +1,12 @@
 /*
- * Frontend Developer Layout — Corne MX (Matvey Keyboard)
+ * Corne V3 — базовая раскладка ZMK (стандартная)
  *
- * Thumbs: [ GUI | SYM | Space ]   [ Enter | NAV | Del ]
+ * Layer 0: Base  — QWERTY
+ * Layer 1: Lower — цифры, Bluetooth, стрелки
+ * Layer 2: Raise — символы
  *
- * Layer 0: Base — QWERTY
- * Layer 1: SYM  — JS/TS/JSX/CSS: {}, [], (), <>, "", '', `, =>, ;, :, @, $, #
- * Layer 2: NAV  — Цифры, стрелки, F-клавиши
- * Layer 3: SYS  — Bluetooth + медиаклавиши (SYM + NAV одновременно)
+ * ZMK Studio включён без блокировки (см. build.yaml): раскладку можно менять
+ * в Studio по USB сразу после подключения, без комбинации разблокировки.
  */
 
 #include <behaviors.dtsi>
@@ -14,108 +14,6 @@
 #include <dt-bindings/zmk/keys.h>
 
 / {
-    macros {
-        arrow: arrow {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&kp EQUAL &kp GT>;
-        };
-    };
-
-    combos {
-        compatible = "zmk,combos";
-
-        combo_ctr_shift_f_0 {
-            bindings = <&kp LC(LS(F))>;
-            key-positions = <0>;
-            layers = <0>;
-        };
-
-        combo_ctr_minus_0 {
-            bindings = <&kp LC(MINUS)>;
-            key-positions = <4>;
-            layers = <0>;
-        };
-
-        combo_ctrl_plus_0 {
-            bindings = <&kp LC(PLUS)>;
-            key-positions = <5>;
-            layers = <0>;
-        };
-
-        combo_ctrl_b_0 {
-            bindings = <&kp LC(B)>;
-            key-positions = <27>;
-            layers = <0>;
-        };
-
-        combo_ctrl_v_0 {
-            bindings = <&kp LC(V)>;
-            key-positions = <26>;
-            layers = <0>;
-        };
-
-        combo_ctrl_c_0 {
-            bindings = <&kp LC(C)>;
-            key-positions = <25>;
-            layers = <0>;
-        };
-
-        combo_ctrl_z_0 {
-            bindings = <&kp LC(Z)>;
-            key-positions = <12>;
-            layers = <0>;
-        };
-
-        combo_ctrl_b_1 {
-            bindings = <&kp LC(B)>;
-            key-positions = <18>;
-            layers = <0>;
-        };
-
-        combo_shift {
-            bindings = <&kp LEFT_SHIFT>;
-            key-positions = <24>;
-            layers = <0>;
-        };
-
-        combo_ctrl_shift_b_1 {
-            bindings = <&kp LC(RS(B))>;
-            key-positions = <6>;
-            layers = <0>;
-        };
-
-        combo_ctrl_shift_f_1 {
-            bindings = <&kp LC(LS(F))>;
-            key-positions = <30>;
-            layers = <0>;
-        };
-
-        combo_ctrl_minus_1 {
-            bindings = <&kp LC(MINUS)>;
-            key-positions = <8>;
-            layers = <0>;
-        };
-
-        combo_ctrl_plus_1 {
-            bindings = <&kp LC(PLUS)>;
-            key-positions = <9>;
-            layers = <0>;
-        };
-
-        combo_ctrl_z_1 {
-            bindings = <&kp LC(Z)>;
-            key-positions = <10>;
-            layers = <0>;
-        };
-
-        combo_ctrl_shift_t_1 {
-            bindings = <&kp LC(LS(T))>;
-            key-positions = <23>;
-            layers = <0>;
-        };
-    };
-
     keymap {
         compatible = "zmk,keymap";
 
@@ -126,81 +24,47 @@
             // │ CTRL │  A  │  S  │  D  │  F  │  G  │   │  H  │  J  │  K  │  L  │  ;  │  '   │
             // │ SHFT │  Z  │  X  │  C  │  V  │  B  │   │  N  │  M  │  ,  │  .  │  /  │ ESC  │
             // ╰──────┴─────┴─────┼─────┼─────┼─────┤   ├─────┼─────┼─────┴─────┴─────┴──────╯
-            //                    │ GUI │ SYM │ SPC │   │ ENT │ NAV │ DEL │
+            //                    │ GUI │LOWER│ SPC │   │ ENT │RAISE│ ALT │
             //                    ╰─────┴─────┴─────╯   ╰─────┴─────┴─────╯
-
             bindings = <
-&kp TAB    &kp Q     &kp UP_ARROW    &kp W            &kp R     &kp T            &kp Y      &kp TILDE       &kp I           &kp O            &kp P           &kp BSPC
-&kp LCTRL  &kp LEFT  &kp DOWN_ARROW  &kp RIGHT_ARROW  &kp HOME  &kp END          &kp H      &kp Q           &kp UP_ARROW    &kp W            &kp LA(G)       &kp SQT
-&kp LSHFT  &kp Z     &kp X           &kp C            &kp P     &kp BACKSPACE    &kp N      &kp LEFT_ARROW  &kp DOWN_ARROW  &kp RIGHT_ARROW  &kp LEFT_SHIFT  &kp P
-                                     &kp LGUI         &mo 1     &kp SPACE        &kp SPACE  &mo 2           &kp DEL
+&kp TAB   &kp Q &kp W &kp E &kp R &kp T   &kp Y &kp U  &kp I     &kp O   &kp P    &kp BSPC
+&kp LCTRL &kp A &kp S &kp D &kp F &kp G   &kp H &kp J  &kp K     &kp L   &kp SEMI &kp SQT
+&kp LSHFT &kp Z &kp X &kp C &kp V &kp B   &kp N &kp M  &kp COMMA &kp DOT &kp FSLH &kp ESC
+                  &kp LGUI &mo 1 &kp SPACE   &kp RET &mo 2 &kp RALT
             >;
         };
 
-        sym_layer {
-            display-name = "Sym";
-            // JS/TS/JSX/CSS symbols — оптимизировано для фронтенд-разработчика
+        lower_layer {
+            display-name = "Lower";
             // ╭──────┬─────┬─────┬─────┬─────┬─────╮   ╭─────┬─────┬─────┬─────┬─────┬──────╮
-            // │  ~   │  !  │  @  │  #  │  $  │  %  │   │  ^  │  &  │  *  │  (  │  )  │ DEL  │
-            // │      │  `  │  {  │  }  │  [  │  ]  │   │  _  │  =  │  <  │  >  │  :  │  |   │
-            // │      │     │  \  │  "  │  '  │ =>  │   │  /  │  ?  │  +  │  -  │  ;  │  ~   │
+            // │ TAB  │  1  │  2  │  3  │  4  │  5  │   │  6  │  7  │  8  │  9  │  0  │ BSPC │
+            // │BTCLR │ BT1 │ BT2 │ BT3 │ BT4 │ BT5 │   │  ←  │  ↓  │  ↑  │  →  │     │      │
+            // │ SHFT │     │     │     │     │     │   │     │     │     │     │     │      │
             // ╰──────┴─────┴─────┼─────┼─────┼─────┤   ├─────┼─────┼─────┴─────┴─────┴──────╯
-            //                    │ GUI │ --- │ SPC │   │ ENT │ SYS │ DEL │
+            //                    │ GUI │     │ SPC │   │ ENT │     │ ALT │
             //                    ╰─────┴─────┴─────╯   ╰─────┴─────┴─────╯
-            //
-            // <> на home row правой руки — JSX-теги (<div>), дженерики TS (Array<T>)
-            // {}, [] на home row левой руки — объекты, деструктуризация, массивы
-            // `  на home row левой руки — template literals (`${...}`)
-            // => на нижнем ряду — стрелочные функции (const f = () => {})
-            // "", '' на нижнем ряду — строки; : и ; на home row/нижнем ряду — типы TS, конец выражения
-
             bindings = <
-&kp TILDE  &kp C_MUTE  &kp AT    &kp HASH  &kp C_VOLUME_DOWN  &kp C_VOLUME_UP    &kp CARET  &kp AMPS   &kp ASTRK  &kp LPAR   &kp RPAR   &kp DEL
-&trans     &kp GRAVE   &kp LBRC  &kp RBRC  &kp LC(G)          &kp LC(LS(G))      &kp UNDER  &kp EQUAL  &kp LT     &kp GT     &kp COLON  &kp PIPE
-&trans     &trans      &kp BSLH  &kp DQT   &kp SQT            &kp DELETE         &kp FSLH   &kp QMARK  &kp PLUS   &kp MINUS  &kp SEMI   &kp TILDE
-                                 &kp LGUI  &trans             &kp SPACE          &kp RET    &mo 3      &kp DEL
+&kp TAB    &kp N1       &kp N2       &kp N3       &kp N4       &kp N5         &kp N6   &kp N7   &kp N8 &kp N9    &kp N0 &kp BSPC
+&bt BT_CLR &bt BT_SEL 0 &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4   &kp LEFT &kp DOWN &kp UP &kp RIGHT &trans &trans
+&kp LSHFT  &trans       &trans       &trans       &trans       &trans         &trans   &trans   &trans &trans    &trans &trans
+                                     &kp LGUI     &trans       &kp SPACE      &kp RET  &trans   &kp RALT
             >;
         };
 
-        nav_layer {
-            display-name = "Nav";
+        raise_layer {
+            display-name = "Raise";
             // ╭──────┬─────┬─────┬─────┬─────┬─────╮   ╭─────┬─────┬─────┬─────┬─────┬──────╮
-            // │  `   │  1  │  2  │  3  │  4  │  5  │   │  6  │  7  │  8  │  9  │  0  │ DEL  │
-            // │ CAPS │HOME │ PgDn│ PgUp│ END │     │   │  ←  │  ↓  │  ↑  │  →  │ F12 │      │
-            // │      │ F1  │ F2  │ F3  │ F4  │ F5  │   │ F6  │ F7  │ F8  │ F9  │ F10 │ F11  │
+            // │ TAB  │  !  │  @  │  #  │  $  │  %  │   │  ^  │  &  │  *  │  (  │  )  │ BSPC │
+            // │ CTRL │     │     │     │     │     │   │  -  │  =  │  [  │  ]  │  \  │  `   │
+            // │ SHFT │     │     │     │     │     │   │  _  │  +  │  {  │  }  │  |  │  ~   │
             // ╰──────┴─────┴─────┼─────┼─────┼─────┤   ├─────┼─────┼─────┴─────┴─────┴──────╯
-            //                    │ GUI │ SYS │ SPC │   │ ENT │ --- │ DEL │
+            //                    │ GUI │     │ SPC │   │ ENT │     │ ALT │
             //                    ╰─────┴─────┴─────╯   ╰─────┴─────┴─────╯
-            //
-            // Стрелки: H/J/K/L (vim-style) — ← ↓ ↑ →
-            // F12 на home row: быстрый доступ для отладчика/Go to Definition в IDE
-
             bindings = <
-&kp GRAVE  &kp N1    &kp N2     &kp N3     &kp N4   &kp N5       &kp N6            &kp N7    &kp C_VOLUME_DOWN  &kp C_VOLUME_UP  &kp N0         &kp DEL
-&kp CLCK   &kp HOME  &kp PG_DN  &kp PG_UP  &kp END  &trans       &kp LC(RS(LEFT))  &kp DOWN  &kp UP             &kp RIGHT        &kp LC(LS(G))  &trans
-&trans     &kp F1    &kp F2     &kp F3     &kp F4   &kp F5       &kp F6            &kp F7    &kp F8             &kp F9           &kp F10        &kp F11
-                                &kp LGUI   &mo 3    &kp SPACE    &kp RET           &trans    &kp DEL
-            >;
-        };
-
-        sys_layer {
-            display-name = "Sys";
-            // BLE управление + медиаклавиши (SYM + NAV одновременно)
-            // ╭──────┬─────┬─────┬─────┬─────┬─────╮   ╭─────┬─────┬─────┬─────┬─────┬──────╮
-            // │BTCLR │ BT1 │ BT2 │ BT3 │ BT4 │ BT5 │   │PREV │STOP │ PP  │NEXT │VOL- │ VOL+ │
-            // │      │     │     │     │     │     │   │MUTE │     │     │     │     │      │
-            // │      │     │     │     │     │     │   │     │     │     │     │     │      │
-            // ╰──────┴─────┴─────┼─────┼─────┼─────┤   ├─────┼─────┼─────┴─────┴─────┴──────╯
-            //                    │ GUI │ --- │ SPC │   │ ENT │ --- │ DEL │
-            //                    ╰─────┴─────┴─────╯   ╰─────┴─────┴─────╯
-            //
-            // PP — Play/Pause; PREV/NEXT — предыдущий/следующий трек; VOL-/VOL+ — громкость
-
-            bindings = <
-&bt BT_CLR  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4    &kp C_PREV  &kp C_STOP  &kp C_PP  &kp C_NEXT  &kp C_VOL_DN  &kp C_VOL_UP
-&trans      &trans        &trans        &trans        &trans        &trans          &kp C_MUTE  &trans      &trans    &trans      &trans        &trans
-&trans      &trans        &trans        &trans        &trans        &trans          &trans      &trans      &trans    &trans      &trans        &trans
-                                        &kp LGUI      &trans        &kp SPACE       &kp RET     &trans      &kp DEL
+&kp TAB   &kp EXCL &kp AT &kp HASH &kp DOLLAR &kp PRCNT   &kp CARET &kp AMPS  &kp ASTRK &kp LPAR &kp RPAR &kp BSPC
+&kp LCTRL &trans   &trans &trans   &trans     &trans      &kp MINUS &kp EQUAL &kp LBKT  &kp RBKT &kp BSLH &kp GRAVE
+&kp LSHFT &trans   &trans &trans   &trans     &trans      &kp UNDER &kp PLUS  &kp LBRC  &kp RBRC &kp PIPE &kp TILDE
+                           &kp LGUI &trans    &kp SPACE   &kp RET   &trans    &kp RALT
             >;
         };
     };
